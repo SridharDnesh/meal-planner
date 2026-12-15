@@ -35,63 +35,61 @@ export function formatDayWhatsAppMessage({
   const lines: string[] = [];
 
   if (language === 'en') {
-    const prefix = shareMode === 'tomorrow' ? "Tomorrow's Menu" : 'Menu';
-    lines.push(`🙏 *Amma, ${prefix} — ${info.formattedEn}*`);
-    if (pureVeg) {
-      lines.push(`🌿 *Pure Veg Day* (${vegTagLabelsEn})`);
-    }
+    const tag = shareMode === 'tomorrow' ? 'Tomorrow' : 'Today';
+    const vegBadge = pureVeg ? `  •  🌿 Pure Veg (${vegTagLabelsEn})` : '';
+    lines.push(`*${tag} — ${info.formattedEn}*${vegBadge}`);
     lines.push('');
 
     MEAL_SLOTS.forEach((slotMeta) => {
       const meal = day.meals[slotMeta.key];
       if (!meal) return;
-      const badge = meal.category === 'veg' ? '🟢 Veg' : '🔴 Non-Veg';
-      lines.push(`${slotMeta.emoji} *${slotMeta.labelEn}:* ${meal.nameEn} (${badge})`);
+      lines.push(`${slotMeta.emoji} *${slotMeta.labelEn}*`);
+      lines.push(`• ${meal.nameEn}`);
       if (meal.noteEn.trim()) {
-        lines.push(`   _${meal.noteEn.trim()}_`);
+        lines.push(`  ↳ _${meal.noteEn.trim()}_`);
       }
+      lines.push('');
     });
   } else if (language === 'ta') {
-    const prefix = shareMode === 'tomorrow' ? 'நாளைய உணவு' : 'இன்றைய உணவு';
-    lines.push(`🙏 *அம்மா, ${prefix} — ${info.formattedTa}*`);
-    if (pureVeg) {
-      lines.push(`🌿 *சுத்த சைவ நாள்* (${vegTagLabelsTa})`);
-    }
+    const tag = shareMode === 'tomorrow' ? 'நாளை' : 'இன்று';
+    const vegBadge = pureVeg ? `  •  🌿 சுத்த சைவம் (${vegTagLabelsTa})` : '';
+    lines.push(`*${tag} — ${info.formattedTa}*${vegBadge}`);
     lines.push('');
 
     MEAL_SLOTS.forEach((slotMeta) => {
       const meal = day.meals[slotMeta.key];
       if (!meal) return;
-      const badge = meal.category === 'veg' ? '🟢 சைவம்' : '🔴 அசைவம்';
       const dishTitle = meal.nameTa.trim() || meal.nameEn;
-      lines.push(`${slotMeta.emoji} *${slotMeta.labelTa}:* ${dishTitle} (${badge})`);
       const note = meal.noteTa.trim() || meal.noteEn.trim();
+      lines.push(`${slotMeta.emoji} *${slotMeta.labelTa}*`);
+      lines.push(`• ${dishTitle}`);
       if (note) {
-        lines.push(`   _${note}_`);
+        lines.push(`  ↳ _${note}_`);
       }
+      lines.push('');
     });
   } else {
-    const prefix = shareMode === 'tomorrow' ? "Tomorrow's Menu / நாளைய உணவு" : 'Menu / உணவு';
-    lines.push(`🙏 *Amma, ${prefix} — ${info.formattedEn} (${info.formattedTa})*`);
+    // Bilingual: stacked cleanly so neither English nor Tamil wraps into a messy line
+    const tag = shareMode === 'tomorrow' ? 'Tomorrow / நாளை' : 'Menu / உணவு';
+    lines.push(`*${tag} — ${info.formattedEn}* (${info.weekdayTa})`);
     if (pureVeg) {
-      lines.push(`🌿 *Pure Veg Day / சுத்த சைவ நாள்* (${vegTagLabelsEn} • ${vegTagLabelsTa})`);
+      lines.push(`🌿 *Pure Veg / சுத்த சைவம்* (${vegTagLabelsEn})`);
     }
     lines.push('');
 
     MEAL_SLOTS.forEach((slotMeta) => {
       const meal = day.meals[slotMeta.key];
       if (!meal) return;
-      const badge = meal.category === 'veg' ? '🟢 Veg' : '🔴 Non-Veg';
-      const taPart =
-        meal.nameTa.trim() && meal.nameTa.trim() !== meal.nameEn ? ` / ${meal.nameTa.trim()}` : '';
-      lines.push(`${slotMeta.emoji} *${slotMeta.labelEn} (${slotMeta.labelTa}):* ${meal.nameEn}${taPart} (${badge})`);
-      if (meal.noteEn.trim() || meal.noteTa.trim()) {
-        const noteText =
-          meal.noteTa.trim() && meal.noteTa.trim() !== meal.noteEn.trim()
-            ? `${meal.noteEn.trim()} (${meal.noteTa.trim()})`
-            : meal.noteEn.trim() || meal.noteTa.trim();
-        lines.push(`   _${noteText}_`);
+      lines.push(`${slotMeta.emoji} *${slotMeta.labelEn} / ${slotMeta.labelTa}*`);
+      lines.push(`• ${meal.nameEn}`);
+      if (meal.nameTa.trim() && meal.nameTa.trim() !== meal.nameEn) {
+        lines.push(`• ${meal.nameTa.trim()}`);
       }
+      const noteText = meal.noteTa.trim() || meal.noteEn.trim();
+      if (noteText) {
+        lines.push(`  ↳ _${meal.noteEn.trim() || noteText}_`);
+      }
+      lines.push('');
     });
   }
 
@@ -112,30 +110,27 @@ export function formatDayWhatsAppMessage({
         } else if (language === 'ta') {
           prepLines.push(`• ${pTa || pEn}`);
         } else {
-          const combined = pTa && pTa !== pEn ? `${pEn} / ${pTa}` : pEn || pTa;
-          prepLines.push(`• ${combined}`);
+          prepLines.push(`• ${pEn || pTa}`);
+          if (pTa && pTa !== pEn) {
+            prepLines.push(`  ${pTa}`);
+          }
         }
       });
     }
 
     if (prepLines.length > 0) {
-      lines.push('');
       if (language === 'en') {
-        lines.push(
-          shareMode === 'tomorrow'
-            ? '🌙 *Soak / Prep Tonight:*'
-            : `🌙 *Soak Tonight (for Tomorrow):*`
-        );
+        lines.push('⏰ *Soak Tonight (for Tomorrow)*');
       } else if (language === 'ta') {
-        lines.push('🌙 *இன்று இரவு ஊறவைக்க வேண்டியவை:*');
+        lines.push('⏰ *இன்று இரவு ஊறவைக்க வேண்டியவை*');
       } else {
-        lines.push('🌙 *Soak Tonight / இன்று இரவு முன்னேற்பாடு:*');
+        lines.push('⏰ *Soak Tonight / இன்று இரவு ஊறவைக்க*');
       }
       lines.push(...prepLines);
     }
   }
 
-  return lines.join('\n');
+  return lines.join('\n').trimEnd();
 }
 
 export function formatThreeDayPrepWhatsAppMessage(
@@ -147,33 +142,27 @@ export function formatThreeDayPrepWhatsAppMessage(
 
   const lines: string[] = [];
   if (language === 'ta') {
-    lines.push(`🛒 *3 நாட்கள் மளிகை & ஊறவைக்கும் பட்டியல் (${firstInfo.formattedTa} – ${lastInfo.formattedTa})*`);
+    lines.push(`*3 நாட்கள் மளிகை பட்டியல்* (${firstInfo.formattedTa} – ${lastInfo.formattedTa})`);
   } else if (language === 'en') {
-    lines.push(`🛒 *3-Day Grocery & Prep List (${firstInfo.formattedEn} – ${lastInfo.formattedEn})*`);
+    lines.push(`*3-Day Groceries & Prep* (${firstInfo.formattedEn} – ${lastInfo.formattedEn})`);
   } else {
-    lines.push(`🛒 *3-Day Grocery & Prep (${firstInfo.formattedEn} – ${lastInfo.formattedEn})*`);
+    lines.push(`*3-Day Groceries / மளிகை பட்டியல்* (${firstInfo.formattedEn} – ${lastInfo.formattedEn})`);
   }
 
   if (summary.soakingReminders.length > 0) {
     lines.push('');
     lines.push(
       language === 'ta'
-        ? '🌙 *இரவு ஊறவைக்க வேண்டியவை:*'
+        ? '⏰ *இரவு ஊறவைக்க*'
         : language === 'en'
-          ? '🌙 *Overnight Soaking:*'
-          : '🌙 *Overnight Soaking / இரவு ஊறவைக்க வேண்டியவை:*'
+          ? '⏰ *Overnight Soaking*'
+          : '⏰ *Overnight Soaking / இரவு ஊறவைக்க*'
     );
     summary.soakingReminders.forEach((item) => {
       if (language === 'ta') {
-        lines.push(`• ${item.prepNightLabelTa}: ${item.reminderTa}`);
-      } else if (language === 'en') {
-        lines.push(`• ${item.prepNightLabelEn}: ${item.reminderEn}`);
+        lines.push(`• ${item.reminderTa}`);
       } else {
-        const text =
-          item.reminderTa && item.reminderTa !== item.reminderEn
-            ? `${item.reminderEn} / ${item.reminderTa}`
-            : item.reminderEn;
-        lines.push(`• ${item.prepNightLabelEn}: ${text}`);
+        lines.push(`• ${item.reminderEn}`);
       }
     });
   }
@@ -185,27 +174,26 @@ export function formatThreeDayPrepWhatsAppMessage(
     const meta = GROCERY_AISLE_META[aisle];
     lines.push('');
     if (language === 'ta') {
-      lines.push(`${meta.emoji} *${meta.labelTa}:*`);
+      lines.push(`${meta.emoji} *${meta.labelTa}*`);
     } else if (language === 'en') {
-      lines.push(`${meta.emoji} *${meta.labelEn}:*`);
+      lines.push(`${meta.emoji} *${meta.labelEn}*`);
     } else {
-      lines.push(`${meta.emoji} *${meta.labelEn} / ${meta.labelTa}:*`);
+      lines.push(`${meta.emoji} *${meta.labelEn} / ${meta.labelTa}*`);
     }
 
     items.forEach((item) => {
-      const freq = item.occurrences > 1 ? ` ×${item.occurrences}` : '';
+      const freq = item.occurrences > 1 ? ` (×${item.occurrences})` : '';
       if (language === 'ta') {
         lines.push(`• ${item.nameTa}${freq}`);
       } else if (language === 'en') {
         lines.push(`• ${item.nameEn}${freq}`);
       } else {
-        const ta = item.nameTa && item.nameTa !== item.nameEn ? ` / ${item.nameTa}` : '';
-        lines.push(`• ${item.nameEn}${ta}${freq}`);
+        lines.push(`• ${item.nameEn}${freq}`);
       }
     });
   });
 
-  return lines.join('\n');
+  return lines.join('\n').trimEnd();
 }
 
 export function buildWhatsAppUrl(message: string): string {
