@@ -390,7 +390,7 @@ export const BUILTIN_DISH_BANK: Dish[] = [
     proteinG: 17,
     defaultNoteEn: '1.5 bowl, lemon temper, no coconut',
     defaultNoteTa: '1.5 பவுல், எலுமிச்சை தாளிப்பு, தேங்காய் வேண்டாம்',
-    defaultPrepEn: 'Soak black channa (3/4 cup) overnight tonight for tomorrow’s Sundal.',
+    defaultPrepEn: 'Soak black channa (3/4 cup) overnight tonight for tomorrow\'s Sundal.',
     defaultPrepTa: 'நாளை சுண்டலுக்கு இன்று இரவு 3/4 கப் கருப்பு கொண்டைக்கடலை ஊற வைக்கவும்.',
     ingredients: [
       { id: 'black-channa', nameEn: 'Black Channa (Kala Chana)', nameTa: 'கருப்பு கொண்டைக்கடலை', quantityHint: '3/4 cup', aisle: 'grains_pulses' },

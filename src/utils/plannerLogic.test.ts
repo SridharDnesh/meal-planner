@@ -114,6 +114,8 @@ describe('Generic Tamil Diet Planner & Panchangam Engine', () => {
     expect(msgBi).toContain('Sashti');
     expect(msgBi).toContain('2 Ragi Dosas');
     expect(msgBi).toContain('Soak black channa');
+    // Ensure no surrogate-pair emojis (which turn into ? in some WhatsApp clients)
+    expect(/[\uD800-\uDFFF]/.test(msgBi)).toBe(false);
   });
 
   it('schedules Sunday Biryani appropriately on regular vs Ekadashi Sundays and sums macros', () => {
