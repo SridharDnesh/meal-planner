@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="plateGradEgg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#f3efe8"/>
+      <stop offset="100%" stop-color="#dfd7ca"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="#efe6d8"/>
+  <circle cx="200" cy="204" r="168" fill="#cfc3b0"/>
+  <circle cx="200" cy="200" r="164" fill="url(#plateGradEgg)" stroke="#d6cec0" stroke-width="4"/>
+  <!-- Egg 1 -->
+  <ellipse cx="145" cy="170" rx="52" ry="66" transform="rotate(-15 145 170)" fill="#ffffff" stroke="#e7e5e4" stroke-width="3"/>
+  <circle cx="148" cy="182" r="26" fill="#f59e0b"/>
+  <circle cx="142" cy="175" r="7" fill="#fbbf24" opacity="0.7"/>
+  <!-- Egg 2 -->
+  <ellipse cx="252" cy="182" rx="52" ry="66" transform="rotate(18 252 182)" fill="#ffffff" stroke="#e7e5e4" stroke-width="3"/>
+  <circle cx="248" cy="194" r="26" fill="#f59e0b"/>
+  <circle cx="242" cy="187" r="7" fill="#fbbf24" opacity="0.7"/>
+  <!-- Egg 3 -->
+  <ellipse cx="198" cy="264" rx="58" ry="44" fill="#ffffff" stroke="#e7e5e4" stroke-width="3"/>
+  <circle cx="198" cy="266" r="24" fill="#f59e0b"/>
+  <!-- Cracked black pepper & curry leaf garnish -->
+  <circle cx="145" cy="176" r="2.5" fill="#1c1917"/>
+  <circle cx="158" cy="188" r="2" fill="#1c1917"/>
+  <circle cx="244" cy="190" r="2.5" fill="#1c1917"/>
+  <circle cx="256" cy="202" r="2" fill="#1c1917"/>
+  <circle cx="192" cy="262" r="2.5" fill="#1c1917"/>
+  <circle cx="208" cy="270" r="2" fill="#1c1917"/>
+  <path d="M188 122 Q204 106 218 122 Q204 134 188 122 Z" fill="#15803d"/>
+</svg>

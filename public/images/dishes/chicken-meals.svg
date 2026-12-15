@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="plateGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#f1ede6"/>
+      <stop offset="100%" stop-color="#ddd5c7"/>
+    </radialGradient>
+    <linearGradient id="chickenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="#efe6d8"/>
+  <circle cx="200" cy="204" r="168" fill="#cfc3b0"/>
+  <circle cx="200" cy="200" r="164" fill="url(#plateGrad)" stroke="#d6cec0" stroke-width="4"/>
+  <circle cx="200" cy="200" r="126" fill="none" stroke="#e5dfd3" stroke-width="2"/>
+  <!-- Rice mound -->
+  <circle cx="148" cy="146" r="56" fill="#fcfaf5" stroke="#ebe5da" stroke-width="2"/>
+  <circle cx="136" cy="134" r="3" fill="#e5dfd3"/>
+  <circle cx="158" cy="152" r="3" fill="#e5dfd3"/>
+  <circle cx="144" cy="162" r="2.5" fill="#e5dfd3"/>
+  <!-- Tawa Grilled Chicken pieces -->
+  <path d="M180 180 C210 155, 280 165, 295 205 C305 235, 275 268, 232 262 C190 256, 165 215, 180 180 Z" fill="url(#chickenGrad)"/>
+  <path d="M196 196 L268 188 M194 216 L278 206 M206 236 L272 228" stroke="#451a03" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="235" cy="195" r="2.5" fill="#fef3c7" opacity="0.8"/>
+  <circle cx="255" cy="222" r="2.5" fill="#1c1917" opacity="0.7"/>
+  <circle cx="220" cy="238" r="2" fill="#1c1917" opacity="0.7"/>
+  <!-- Cucumber & Salad -->
+  <circle cx="122" cy="248" r="24" fill="#86efac" stroke="#16a34a" stroke-width="3"/>
+  <circle cx="122" cy="248" r="14" fill="#dcfce7"/>
+  <circle cx="152" cy="270" r="22" fill="#86efac" stroke="#16a34a" stroke-width="3"/>
+  <circle cx="152" cy="270" r="12" fill="#dcfce7"/>
+  <!-- Curry leaves & lemon -->
+  <path d="M250 130 Q268 115 280 132 Q265 144 250 130 Z" fill="#15803d"/>
+  <path d="M275 145 Q292 135 298 152 Q280 160 275 145 Z" fill="#166534"/>
+  <path d="M195 110 A28 28 0 0 1 245 110 Z" fill="#facc15" stroke="#eab308" stroke-width="2"/>
+</svg>
